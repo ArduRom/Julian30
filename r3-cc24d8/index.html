@@ -31,8 +31,8 @@ canvas{display:block;width:100%;height:auto}
 .overlay p{margin:6px 0 14px}
 .btn{font:700 18px Barlow,sans-serif;min-height:52px;border-radius:14px;border:0;background:var(--beer);color:var(--deep);padding:0 20px;cursor:pointer}
 .q{font-weight:700;font-size:20px;text-align:center;margin:12px 0 6px;min-height:30px}
-.ctl{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.ctl button{font:700 18px Barlow,sans-serif;min-height:58px;border-radius:14px;border:2px solid var(--foam);background:transparent;color:var(--ink);cursor:pointer}
+.ctl{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.ctl button{font:700 18px Barlow,sans-serif;min-height:52px;border-radius:14px;border:2px solid var(--foam);background:transparent;color:var(--ink);cursor:pointer}
 .ctl button:disabled{opacity:.35;cursor:default}
 .ctl button:focus-visible,.btn:focus-visible,.opt:focus-visible{outline:3px solid var(--beer);outline-offset:2px}
 #fb{min-height:48px;margin:10px 0 0;font-weight:600;text-align:center}
@@ -55,27 +55,30 @@ footer{text-align:center;font-size:13px;opacity:.7;padding:0 16px 18px}
   <h1>Kapitän Julian holt seine Crew</h1>
 </header>
 <main>
-  <div class="card" id="card"><p>Deine Crew hat sich im Museum verlaufen.</p><p class="big">Bereit zum Abflug?</p></div>
+  <div class="card" id="card"><p>Deine Crew hat sich verlaufen.</p><p class="big">Bereit zum Abflug?</p></div>
   <div class="stage" id="stage">
-    <canvas id="cv" width="360" height="270" aria-label="Julians Flugzeug fliegt durch Museumshallen und sammelt seine Freunde ein"></canvas>
+    <canvas id="cv" width="360" height="270" aria-label="Julians Flugzeug fliegt durch Hallen und sammelt seine Freunde ein"></canvas>
     <div class="overlay" id="intro">
       <div>
-        <p class="big">Wir haben uns im Museum versteckt</p>
-        <p>Fünf von uns sitzen irgendwo zwischen Rennwagen, U-Boot und Raumfähre. Flieg Halle für Halle ab und sag uns, <b>in welchem Museum wir gerade stecken</b>. Nur dann steigen wir ein.</p>
+        <p class="big">Wir haben uns versteckt</p>
+        <p>Fünf von uns sitzen in fünf Hallen, jeder in einem anderen Gefährt. Flieg Halle für Halle ab und sag, <b>worin wir gerade sitzen</b>. Nur dann steigen wir ein.</p>
         <button class="btn" id="start" type="button">Triebwerke an</button>
       </div>
     </div>
   </div>
   <p class="q" id="q"></p>
-  <div class="ctl">
-    <button type="button" data-m="Sinsheim" disabled>Sinsheim</button>
-    <button type="button" data-m="Speyer" disabled>Speyer</button>
-  </div>
+  <div class="ctl" id="ctl"></div>
   <p id="fb" role="status" aria-live="polite"></p>
 
+  <section class="choose" id="twist">
+    <h2>Alle an Bord. Letzte Frage:</h2>
+    <p style="text-align:center">Wo kann man Formel-1-Wagen, U-Boot, Concorde, Raumfähre und Amischlitten in echt bestaunen?</p>
+    <div class="ctl" id="tctl"></div>
+    <p id="tfb" style="text-align:center;font-weight:600;min-height:28px;margin:10px 0 0"></p>
+  </section>
   <section class="choose" id="choose">
-    <h2>Alle an Bord. Wo geht's hin?</h2>
-    <p style="text-align:center">Du hast uns in beiden Museen eingesammelt. Am Sonntag darfst du dir eins aussuchen.</p>
+    <h2>Technik Museum! Aber welches?</h2>
+    <p style="text-align:center">Überraschung: Wir saßen in zwei Museen. Formel 1, Concorde und Amischlitten stehen in Sinsheim, U-Boot und Raumfähre in Speyer. Am Sonntag fahren wir in eins davon, und du entscheidest.</p>
     <div class="opts">
       <button class="opt" type="button" data-d="Sinsheim"><b>Technik Museum Sinsheim</b>Concorde und Tu-144 auf dem Dach, Formel-1-Boliden, Amischlitten und die Riesenorgel</button>
       <button class="opt" type="button" data-d="Speyer"><b>Technik Museum Speyer</b>Jumbo auf Stelzen mit Rutsche, Raumfähre Buran, U-Boot U9 und das Kelly-Family-Hausboot</button>
@@ -93,16 +96,16 @@ footer{text-align:center;font-size:13px;opacity:.7;padding:0 16px 18px}
 <script>
 {
   const scenes=[
-    {who:"Lotta",img:"img/lotta.png",veh:"f1",m:"Sinsheim",txt:"Lotta hat sich einen Formel-1-Wagen geschnappt und dreht Runden durch die Halle.",tip:"Tipp: Im selben Museum stehen Concorde und Tu-144 auf dem Dach."},
-    {who:"Tim",img:"img/tim.png",veh:"sub",m:"Speyer",txt:"Tim ist ins U-Boot U9 abgetaucht und will nicht mehr raus.",tip:"Tipp: Gleich nebenan hängt ein Lufthansa-Jumbo auf Stelzen."},
-    {who:"Daniel",img:"",veh:"concorde",m:"Sinsheim",txt:"Daniel hat es sich in der Concorde gemütlich gemacht. Überschall, aber geparkt.",tip:"Tipp: Ihre russische Konkurrentin, die Tu-144, steht direkt daneben."},
-    {who:"Britta",img:"img/britta.png",veh:"shuttle",m:"Speyer",txt:"Britta steht im Raumanzug vor der Raumfähre Buran.",tip:"Tipp: Hier ist Europas größte Raumfahrtausstellung."},
-    {who:"Simon",img:"",veh:"car",m:"Sinsheim",txt:"Simon cruist im pinken Amischlitten mit Heckflossen durch die Halle.",tip:"Tipp: Die American Dream Cars wohnen bei den Formel-1-Boliden."}
+    {who:"Lotta",img:"img/lotta.png",veh:"f1",opts:["Formel-1-Wagen","Seifenkiste","Rasenmähertraktor"],tip:"Tipp: Kennst du von jedem Rennwochenende."},
+    {who:"Tim",img:"img/tim.png",veh:"sub",opts:["U-Boot","Zeppelin","Riesen-Thermoskanne"],tip:"Tipp: Hat ein Periskop und taucht ab."},
+    {who:"Daniel",img:"img/daniel.png",veh:"concorde",opts:["Concorde","Boeing 747","Segelflieger"],tip:"Tipp: Überschall, früher bei Air France."},
+    {who:"Britta",img:"img/britta.png",veh:"shuttle",opts:["Raumfähre","Heißluftballon","Rakete"],tip:"Tipp: Fliegt ins All und landet wie ein Flugzeug."},
+    {who:"Simon",img:"img/simon.png",veh:"car",opts:["Amischlitten","Trabi","VW-Bus"],tip:"Tipp: Heckflossen, Weißwandreifen, Amerika."}
   ];
   const jokes=["Falsch abgebogen!","Turbulenzen!","Uff, Navi spinnt."];
   const $=id=>document.getElementById(id);
   const cv=$('cv'),ctx=cv.getContext('2d'),fb=$('fb'),card=$('card'),q=$('q');
-  const btns=[...document.querySelectorAll('.ctl button')];
+  const ctl=$('ctl');let btns=[];
   const faces={};
   const load=src=>{if(!src||faces[src])return;const im=new Image();im.src=src;faces[src]=im;};
   scenes.forEach(s=>load(s.img));load('img/julian.png');
@@ -184,27 +187,37 @@ footer{text-align:center;font-size:13px;opacity:.7;padding:0 16px 18px}
     if(n){const tx='HALLE '+n+' · ???';ctx.font=`400 ${H*.075}px "Bebas Neue",Impact,sans-serif`;const tw=ctx.measureText(tx).width+W*.05;ctx.fillStyle='#f2b21b';ctx.fillRect(W*.96-tw,H*.05,tw,H*.11);ctx.fillStyle='#082a1a';ctx.textBaseline='middle';ctx.textAlign='center';ctx.fillText(tx,W*.96-tw/2,H*.105+1);}
   }
   function setAsk(on){btns.forEach(b=>b.disabled=!on);}
+  const shuffle=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
+  function makeBtns(box,opts,disabled){box.innerHTML='';return shuffle(opts).map(o=>{const b=document.createElement('button');b.type='button';b.textContent=o;b.disabled=disabled;box.appendChild(b);return b;});}
   function startScene(){
     i++;miss=0;
     if(i>=scenes.length){phase='done';t=0;q.textContent='';finish();return;}
     const s=scenes[i];
     card.innerHTML='<p></p><p class="big"></p><p></p>';
-    card.children[0].textContent=`Halle ${i+1} von ${scenes.length}`;card.children[1].textContent=`${s.who} gefunden!`;card.children[2].textContent=s.txt;
+    card.children[0].textContent=`Halle ${i+1} von ${scenes.length}`;card.children[1].textContent=`${s.who} gefunden!`;card.children[2].textContent='Moment mal, worin sitzt da?';
+    btns=makeBtns(ctl,s.opts,true);btns.forEach(b=>b.addEventListener('click',()=>answer(b)));
     q.textContent='';fb.textContent='';phase='in';t=0;
   }
   function finish(){
-    card.innerHTML='<p>Alle fünf eingesammelt.</p><p class="big">Crew komplett</p><p>Kapitän Julian, Sie haben die Entscheidung.</p>';
-    const c=$('choose');c.classList.add('on');setTimeout(()=>c.scrollIntoView({behavior:'smooth',block:'start'}),600);
+    card.innerHTML='<p>Alle fünf eingesammelt.</p><p class="big">Crew komplett</p><p>Fast geschafft, Kapitän.</p>';
+    ctl.innerHTML='';
+    const tw=$('twist');tw.classList.add('on');setTimeout(()=>tw.scrollIntoView({behavior:'smooth',block:'start'}),600);
+    const tb=makeBtns($('tctl'),["Im Technik Museum","Auf dem Nürburgring","Bei Simon in der Garage"],false);
+    tb.forEach(b=>b.addEventListener('click',()=>{
+      const f=$('tfb');
+      if(b.textContent==="Im Technik Museum"){tw.style.display='none';const c=$('choose');c.classList.add('on');c.scrollIntoView({behavior:'smooth',block:'start'});}
+      else{b.disabled=true;f.style.color='var(--wrong)';f.textContent=b.textContent==="Auf dem Nürburgring"?"Da steht keine Raumfähre. Nochmal.":"Schön wär's. Nochmal.";}
+    }));
   }
-  btns.forEach(b=>b.addEventListener('click',()=>{
+  function answer(b){
     if(phase!=='ask')return;
     const s=scenes[i];
-    if(b.dataset.m===s.m){
-      setAsk(false);fb.className='yes';fb.textContent=`Richtig, wir sind in ${s.m}! ${s.who} steigt ein.`;phase='board';t=0;
+    if(b.textContent===s.opts[0]){
+      setAsk(false);fb.className='yes';fb.textContent=`Richtig, ${s.opts[0]}! ${s.who} steigt ein.`;phase='board';t=0;
     }else{
-      fb.className='no';fb.textContent=`${jokes[miss%jokes.length]} ${s.tip}`;miss++;
+      b.disabled=true;fb.className='no';fb.textContent=`${jokes[miss%jokes.length]} ${s.tip}`;miss++;
     }
-  }));
+  }
   document.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>{
     $('dest').textContent='Technik Museum '+b.dataset.d;$('choose').style.display='none';
     const r=$('reveal');r.classList.add('on');r.scrollIntoView({behavior:'smooth',block:'start'});
@@ -219,7 +232,7 @@ footer{text-align:center;font-size:13px;opacity:.7;padding:0 16px 18px}
     hall(phase==='idle'||phase==='done'?0:i+1);
     const showVeh=i>=0&&phase!=='done';
     if(phase==='idle')px=park;
-    if(phase==='in'){px=-W*.5+(park+W*.5)*ease(Math.min(1,t/1.3));if(t>=1.3){phase='ask';q.textContent='In welchem Museum sind wir?';setAsk(true);}}
+    if(phase==='in'){px=-W*.5+(park+W*.5)*ease(Math.min(1,t/1.3));if(t>=1.3){phase='ask';q.textContent=`Worin sitzt ${sc.who}?`;setAsk(true);}}
     if(phase==='ask'||phase==='board')px=park;
     if(phase==='out'){px=park+W*1.6*ease(Math.min(1,t/1.2));if(t>=1.2)startScene();}
     if(phase==='done')px=W*.5;
