@@ -47,6 +47,12 @@ header h1{font-size:40px;margin-top:4px}
 <style>
 main{max-width:560px;margin:0 auto;width:100%;padding:10px 16px 28px;flex:1}
 .intro{margin:4px 0 14px}
+.pic{display:none;margin:0 0 18px;background:var(--foam);color:var(--deep);border-radius:16px;padding:10px;text-align:center}
+.pic.on{display:block;animation:pop .45s ease}
+.pic img{display:block;width:100%;max-height:62vh;object-fit:contain;border-radius:10px;background:#e9e4d6}
+.pic img[hidden]{display:none}
+.pic figcaption{font:400 30px/1.1 "Bebas Neue",Impact,sans-serif;margin-top:8px}
+ol li img{width:28px;height:28px;border-radius:50%;object-fit:cover;vertical-align:middle;margin-left:6px;border:2px solid var(--beer)}
 .grid{display:grid;gap:4px;justify-content:center;margin:0 auto 16px;--c:min(34px,calc((100vw - 32px - 36px) / 11))}
 .row{display:flex;gap:3px;align-items:center}
 .num{width:calc(var(--c) * .8);font-weight:700;color:var(--beer);text-align:right;padding-right:4px;font-size:14px}
@@ -80,11 +86,12 @@ ol li small{color:var(--beer);font-weight:600}
 footer{text-align:center;font-size:13px;opacity:.7;padding:0 16px 18px}
 </style>
 <main>
-  <p class="intro">Löse das Kreuzworträtsel. Die goldenen Felder ergeben von oben nach unten das Lösungswort, und das verrät dir, wohin es am Freitag geht.</p>
+  <p class="intro">Löse das Kreuzworträtsel. Jede volle Zeile wird sofort geprüft. Die goldenen Felder ergeben von oben nach unten das Lösungswort, und das verrät dir, wohin es am Freitag geht.</p>
   <div class="grid" id="grid"></div>
-  <ol id="clues"></ol>
-  <button type="button" class="check" id="check">Prüfen</button>
   <p id="msg" role="status" aria-live="polite"></p>
+  <figure class="pic" id="pic"><img id="picimg" alt=""><figcaption id="piccap"></figcaption></figure>
+  <ol id="clues"></ol>
+
   <section class="solution" id="solution">
     <p>Lösungswort</p>
     <p class="big">PILSBIER</p>
@@ -121,14 +128,14 @@ footer{text-align:center;font-size:13px;opacity:.7;padding:0 16px 18px}
 <script>
 {
   const rows=[
-    {q:"Welches Wort darf in einem guten Kreuzworträtsel nicht fehlen?",a:"PENIS",k:0},
-    {q:"Auf wessen Schulter schläft Britta am besten?",a:"MEINER",k:2},
-    {q:"Wer bewahrt dich zuverlässig vor ungewollten Schwangerschaften?",a:"LOTTA",k:0},
-    {q:"Mit wem bist du beim Schwanzvergleich nicht der einzige Verlierer?",a:"SIMON",k:0},
-    {q:"Wer hätte dich schon mal fast umgebracht?",a:"BRITTA",k:0},
-    {q:"Wer ist dein schönster Neujahrskuss?",a:"TIM",k:1},
-    {q:"Wettessen um dein Leben: Wen holst du an deine Seite?",a:"DANIEL",k:4},
-    {q:"Wer darf bei einer richtig guten Party nicht fehlen?",a:"RUDI",k:0}
+    {q:"Welches Wort darf in einem guten Kreuzworträtsel nicht fehlen?",a:"PENIS",k:0,img:""},
+    {q:"Auf wessen Schulter schläft Britta am besten?",a:"MEINER",k:2,img:"img/meiner.jpg"},
+    {q:"Wer bewahrt dich zuverlässig vor ungewollten Schwangerschaften?",a:"LOTTA",k:0,img:"img/lotta.jpg"},
+    {q:"Mit wem bist du beim Schwanzvergleich nicht der einzige Verlierer?",a:"SIMON",k:0,img:"img/simon.jpg"},
+    {q:"Wer hätte dich schon mal fast umgebracht?",a:"BRITTA",k:0,img:"img/britta.jpg"},
+    {q:"Wer ist dein schönster Neujahrskuss?",a:"TIM",k:1,img:"img/tim.jpg"},
+    {q:"Wettessen um dein Leben: Wen holst du an deine Seite?",a:"DANIEL",k:4,img:"img/daniel.jpg"},
+    {q:"Wer darf bei einer richtig guten Party nicht fehlen?",a:"RUDI",k:0,img:"img/rudi.jpg"}
   ];
   const jokes=["Trink erst mal aus und versuch's nochmal.","Nee. Noch'n Schluck, dann klappt's.","Falsch. Die Runde geht auf dich."];
   const off=Math.max(...rows.map(r=>r.k));
@@ -137,46 +144,56 @@ footer{text-align:center;font-size:13px;opacity:.7;padding:0 16px 18px}
   clues.innerHTML=rows.map((r,i)=>`<li data-r="${i}">${r.q} <small>(${r.a.length})</small></li>`).join('');
   const cells=i=>[...grid.querySelectorAll(`.cell[data-r="${i}"]`)];
   const solved=new Set();let miss=0;
+  const msg2=(c,t)=>{msg.className=c;msg.textContent=t;};
+  const pic=document.getElementById('pic'),picimg=document.getElementById('picimg'),piccap=document.getElementById('piccap');
+  rows.forEach(r=>{if(r.img){const im=new Image();im.src=r.img;}});
+  const level=()=>{const f=document.getElementById('fill'),h=(solved.size/rows.length)*148;f.setAttribute('y',170-h);f.setAttribute('height',h);};
+  function show(i){
+    const r=rows[i];
+    piccap.textContent=r.a.charAt(0)+r.a.slice(1).toLowerCase();
+    if(r.img){picimg.src=r.img;picimg.alt='Foto: '+piccap.textContent;picimg.hidden=false;}
+    else{picimg.hidden=true;piccap.textContent='Penis. Wie immer.';}
+    pic.classList.remove('on');void pic.offsetWidth;pic.classList.add('on');
+  }
+  function test(i){
+    if(solved.has(i))return;
+    const r=rows[i],cs=cells(i),w=cs.map(c=>c.value).join('');
+    if(w.length<r.a.length)return;
+    const row=grid.querySelector(`.row[data-r="${i}"]`);
+    if(w===r.a){
+      solved.add(i);row.classList.add('done');cs.forEach(c=>{c.readOnly=true;c.blur();});
+      const li=clues.querySelector(`li[data-r="${i}"]`);li.classList.add('done');
+      if(r.img)li.insertAdjacentHTML('beforeend',`<img src="${r.img}" alt="">`);
+      level();show(i);
+      if(solved.size===rows.length)finish();
+      else msg2('yes',`${solved.size} von ${rows.length} geschafft.`);
+    }else{
+      row.classList.remove('bad');void row.offsetWidth;row.classList.add('bad');
+      msg2('no',jokes[miss++%jokes.length]);
+    }
+  }
+  function finish(){
+    msg2('yes','Alles richtig!');
+    document.getElementById('foam').setAttribute('opacity','1');
+    const s=document.getElementById('solution');s.classList.add('on');
+    setTimeout(()=>s.scrollIntoView({behavior:'smooth',block:'center'}),1200);
+  }
   grid.addEventListener('input',e=>{
     const t=e.target;if(!t.classList.contains('cell'))return;
     const v=t.value.replace(/[^a-zäöüß]/gi,'').slice(-1).toUpperCase();t.value=v;
     t.closest('.row').classList.remove('bad');
     if(v){const cs=cells(t.dataset.r),n=cs[+t.dataset.c+1];if(n)n.focus();}
+    test(+t.dataset.r);
   });
   grid.addEventListener('keydown',e=>{
-    const t=e.target;if(!t.classList.contains('cell'))return;
+    const t=e.target;if(!t.classList.contains('cell')||t.readOnly)return;
     const cs=cells(t.dataset.r),c=+t.dataset.c;
     if(e.key==='Backspace'&&!t.value&&c>0){cs[c-1].focus();cs[c-1].value='';e.preventDefault();}
     if(e.key==='ArrowLeft'&&c>0)cs[c-1].focus();
     if(e.key==='ArrowRight'&&c<cs.length-1)cs[c+1].focus();
-    if(e.key==='Enter')check();
   });
-  grid.addEventListener('focusin',e=>{if(e.target.classList.contains('cell'))e.target.select();});
+  grid.addEventListener('focusin',e=>{if(e.target.classList.contains('cell')&&!e.target.readOnly)e.target.select();});
   clues.addEventListener('click',e=>{const li=e.target.closest('li');if(!li)return;const cs=cells(li.dataset.r);(cs.find(c=>!c.value)||cs[0]).focus();});
-  const level=()=>{const f=document.getElementById('fill'),h=(solved.size/rows.length)*148;f.setAttribute('y',170-h);f.setAttribute('height',h);};
-  function check(){
-    let wrong=0,filled=0;
-    rows.forEach((r,i)=>{
-      if(solved.has(i))return;
-      const cs=cells(i),w=cs.map(c=>c.value).join('');
-      if(w.length<r.a.length)return;
-      filled++;
-      const row=grid.querySelector(`.row[data-r="${i}"]`);
-      if(w===r.a){solved.add(i);row.classList.add('done');cs.forEach(c=>c.readOnly=true);clues.querySelector(`li[data-r="${i}"]`).classList.add('done');}
-      else{wrong++;row.classList.remove('bad');void row.offsetWidth;row.classList.add('bad');}
-    });
-    level();
-    if(solved.size===rows.length){
-      msg.className='yes';msg.textContent='Alles richtig!';
-      document.getElementById('foam').setAttribute('opacity','1');
-      document.getElementById('check').style.display='none';
-      const s=document.getElementById('solution');s.classList.add('on');
-      s.scrollIntoView({behavior:'smooth',block:'center'});
-    }else if(wrong){msg.className='no';msg.textContent=jokes[miss++%jokes.length];}
-    else if(!filled){msg.className='no';msg.textContent='Erst mal eine Zeile komplett ausfüllen.';}
-    else{msg.className='yes';msg.textContent=`${solved.size} von ${rows.length} geschafft. Weiter so.`;}
-  }
-  document.getElementById('check').addEventListener('click',check);
   document.getElementById('show').addEventListener('click',e=>{e.target.style.display='none';const r=document.getElementById('reveal');r.classList.add('on');r.scrollIntoView({behavior:'smooth',block:'start'});});
 }
 </script>
