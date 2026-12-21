@@ -96,11 +96,11 @@ footer{text-align:center;font-size:13px;opacity:.7;padding:0 16px 18px}
 <script>
 {
   const scenes=[
-    {who:"Lotta",img:"img/lotta.png",veh:"f1",opts:["Formel-1-Wagen","Seifenkiste","Rasenmähertraktor"],tip:"Tipp: Kennst du von jedem Rennwochenende."},
-    {who:"Tim",img:"img/tim.png",veh:"sub",opts:["U-Boot","Zeppelin","Riesen-Thermoskanne"],tip:"Tipp: Hat ein Periskop und taucht ab."},
-    {who:"Daniel",img:"img/daniel.png",veh:"concorde",opts:["Concorde","Boeing 747","Segelflieger"],tip:"Tipp: Überschall, früher bei Air France."},
-    {who:"Britta",img:"img/britta.png",veh:"shuttle",opts:["Raumfähre","Heißluftballon","Rakete"],tip:"Tipp: Fliegt ins All und landet wie ein Flugzeug."},
-    {who:"Simon",img:"img/simon.png",veh:"car",opts:["Amischlitten","Trabi","VW-Bus"],tip:"Tipp: Heckflossen, Weißwandreifen, Amerika."}
+    {who:"Britta",img:"img/britta.png",cut:"img/cut_britta.png",veh:"f1",at:{x:-14,y:4,h:66},opts:["Formel-1-Wagen","Seifenkiste","Rasenmähertraktor"],tip:"Tipp: Kennst du von jedem Rennwochenende."},
+    {who:"Tim",img:"img/tim.png",cut:"img/cut_tim.png",veh:"sub",at:{x:28,y:-20,h:52},opts:["U-Boot","Zeppelin","Riesen-Thermoskanne"],tip:"Tipp: Hat ein Periskop und taucht ab."},
+    {who:"Daniel",img:"img/daniel.png",cut:"img/cut_daniel.png",veh:"concorde",at:{x:46,y:-4,h:34},opts:["Concorde","Boeing 747","Segelflieger"],tip:"Tipp: Überschall, früher bei Air France."},
+    {who:"Lotta",img:"img/lotta.png",cut:"img/cut_lotta.png",veh:"shuttle",helmet:true,opts:["Raumfähre","Heißluftballon","Rakete"],tip:"Tipp: Fliegt ins All und landet wie ein Flugzeug."},
+    {who:"Simon",img:"img/simon.png",cut:"img/cut_simon.png",veh:"car",at:{x:-4,y:-8,h:34},opts:["Amischlitten","Trabi","VW-Bus"],tip:"Tipp: Heckflossen, Weißwandreifen, Amerika."}
   ];
   const jokes=["Falsch abgebogen!","Turbulenzen!","Uff, Navi spinnt."];
   const $=id=>document.getElementById(id);
@@ -108,7 +108,7 @@ footer{text-align:center;font-size:13px;opacity:.7;padding:0 16px 18px}
   const ctl=$('ctl');let btns=[];
   const faces={};
   const load=src=>{if(!src||faces[src])return;const im=new Image();im.src=src;faces[src]=im;};
-  scenes.forEach(s=>load(s.img));load('img/julian.png');
+  scenes.forEach(s=>{load(s.img);load(s.cut);});load('img/cut_julian.png');
   let W=360,H=270;
   function size(){const w=$('stage').clientWidth,d=Math.min(2,devicePixelRatio||1);W=w;H=Math.round(w*0.75);cv.width=W*d;cv.height=H*d;cv.style.height=H+'px';ctx.setTransform(d,0,0,d,0,0);}
   const ro=new ResizeObserver(size);ro.observe($('stage'));size();
@@ -126,6 +126,7 @@ footer{text-align:center;font-size:13px;opacity:.7;padding:0 16px 18px}
   }
   const seat=k=>({x:-34+k*15,y:-3});
   function plane(x,y,s){
+    {const im=faces['img/cut_julian.png'];if(im&&im.complete&&im.naturalWidth){const h=46*s,w=h*im.naturalWidth/im.naturalHeight;ctx.drawImage(im,x+50*s-w*.3,y+2*s-h,w,h);}}
     ctx.save();ctx.translate(x,y);ctx.scale(s,s);
     ctx.fillStyle='#fbf8ef';ctx.strokeStyle='#0d3b26';ctx.lineWidth=2.4;
     ctx.beginPath();ctx.moveTo(-62,-6);ctx.lineTo(-76,-34);ctx.lineTo(-58,-34);ctx.lineTo(-40,-8);ctx.closePath();ctx.fill();ctx.stroke();
@@ -133,7 +134,7 @@ footer{text-align:center;font-size:13px;opacity:.7;padding:0 16px 18px}
     ctx.fillStyle='#d9d4c4';ctx.beginPath();ctx.moveTo(-10,6);ctx.lineTo(-40,34);ctx.lineTo(-24,34);ctx.lineTo(18,8);ctx.closePath();ctx.fill();ctx.stroke();
     ctx.fillStyle='#f2b21b';ctx.fillRect(-60,7,110,3);
     ctx.restore();
-    face('Julian','img/julian.png',x+56*s,y-3*s,10*s,'#f2b21b');
+    
     for(let k=0;k<5;k++){
       const p=seat(k),sx=x+p.x*s,sy=y+p.y*s;
       if(k<crew.length)face(crew[k].who,crew[k].img,sx,sy,6.5*s);
@@ -151,8 +152,7 @@ footer{text-align:center;font-size:13px;opacity:.7;padding:0 16px 18px}
       f={x:-12,y:-20,r:11};
     }else if(kind==='sub'){
       ctx.fillStyle='#6d7a80';ctx.beginPath();ctx.ellipse(0,6,80,20,0,0,7);ctx.fill();ctx.stroke();
-      ctx.fillRect(-14,-30,34,24);ctx.strokeRect(-14,-30,34,24);
-      ctx.fillStyle='#4b565b';ctx.fillRect(-2,-44,4,14);
+
       ctx.fillStyle='#fbf8ef';ctx.font='700 11px Barlow,sans-serif';ctx.textAlign='left';ctx.textBaseline='alphabetic';ctx.fillText('U9',40,10);
       f={x:3,y:-18,r:10};
     }else if(kind==='concorde'){
@@ -178,6 +178,14 @@ footer{text-align:center;font-size:13px;opacity:.7;padding:0 16px 18px}
     ctx.restore();
     return {x:x+f.x*s,y:y+f.y*s,r:f.r*s};
   }
+  function drawCut(sc,vx,vy,vs){
+    const im=faces[sc.cut];if(!im||!im.complete||!im.naturalWidth)return null;
+    if(sc.helmet){const x=vx+97*vs,y=vy-20*vs,r=15*vs;ctx.save();ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.clip();ctx.fillStyle='#1b2430';ctx.fillRect(x-r,y-r,2*r,2*r);const w=2.1*r,h=w*im.naturalHeight/im.naturalWidth;ctx.drawImage(im,x-w/2,y-h*.48,w,h);ctx.restore();ctx.lineWidth=3*vs;ctx.strokeStyle='#e9e6dc';ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.stroke();return {x,y,r};}
+    const a=sc.at,h=a.h*vs,w=h*im.naturalWidth/im.naturalHeight,bx=vx+a.x*vs,by=vy+a.y*vs;
+    ctx.drawImage(im,bx-w/2,by-h,w,h);
+    return {x:bx,y:by-h*.6,r:7*vs};
+  }
+  function subTower(x,y,s){ctx.save();ctx.translate(x,y);ctx.scale(s,s);ctx.lineWidth=2;ctx.strokeStyle='#082a1a';ctx.fillStyle='#6d7a80';ctx.fillRect(-14,-30,34,24);ctx.strokeRect(-14,-30,34,24);ctx.fillStyle='#4b565b';ctx.fillRect(-10,-44,4,14);ctx.restore();}
   function hall(n){
     const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#3a4a52');g.addColorStop(.62,'#7d8b8f');g.addColorStop(.62,'#b9b3a6');g.addColorStop(1,'#8f887b');
     ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
@@ -238,7 +246,10 @@ footer{text-align:center;font-size:13px;opacity:.7;padding:0 16px 18px}
     if(phase==='done')px=W*.5;
     let fpos=null;
     if(showVeh){fpos=vehicle(sc.veh,vx,vy,Math.max(.8,W/330));}
-    if(fpos&&(phase==='in'||phase==='ask'))face(sc.who,sc.img,fpos.x,fpos.y,fpos.r);
+    const vsc=Math.max(.8,W/330);
+    if(fpos&&(phase==='in'||phase==='ask')){const c=drawCut(sc,vx,vy,vsc);if(c)fpos=c;else face(sc.who,sc.img,fpos.x,fpos.y,fpos.r);}
+    else if(fpos&&sc.at){fpos={x:vx+sc.at.x*vsc,y:vy+(sc.at.y-sc.at.h*.6)*vsc,r:7*vsc};}
+    if(showVeh&&sc.veh==='sub')subTower(vx,vy,vsc);
     const bob=Math.sin(ts/320)*2;
     plane(px,py+bob,s);
     if(phase==='board'&&fpos){
