@@ -61,7 +61,7 @@ footer{text-align:center;font-size:13px;opacity:.7;padding:0 16px 18px}
     <div class="overlay" id="intro">
       <div>
         <p class="big">Wir haben uns versteckt</p>
-        <p>Fünf von uns sitzen in fünf Hallen, jeder in einem anderen Gefährt. Flieg Halle für Halle ab und sag, <b>worin wir gerade sitzen</b>. Nur dann steigen wir ein.</p>
+        <p>Sechs von uns sitzen in sechs Hallen, jeder in einem anderen Gefährt. Flieg Halle für Halle ab und sag, <b>worin wir gerade sitzen</b>. Nur dann steigen wir ein.</p>
         <button class="btn" id="start" type="button">Triebwerke an</button>
       </div>
     </div>
@@ -72,13 +72,13 @@ footer{text-align:center;font-size:13px;opacity:.7;padding:0 16px 18px}
 
   <section class="choose" id="twist">
     <h2>Alle an Bord. Letzte Frage:</h2>
-    <p style="text-align:center">Wo kann man Formel-1-Wagen, U-Boot, Concorde, Raumfähre und Amischlitten in echt bestaunen?</p>
+    <p style="text-align:center">Wo kann man Formel-1-Wagen, U-Boot, Concorde, Raumfähre, Amischlitten und Jumbo-Jet in echt bestaunen?</p>
     <div class="ctl" id="tctl"></div>
     <p id="tfb" style="text-align:center;font-weight:600;min-height:28px;margin:10px 0 0"></p>
   </section>
   <section class="choose" id="choose">
     <h2>Technik Museum! Aber welches?</h2>
-    <p style="text-align:center">Überraschung: Wir saßen in zwei Museen. Formel 1, Concorde und Amischlitten stehen in Sinsheim, U-Boot und Raumfähre in Speyer. Am Sonntag fahren wir in eins davon, und du entscheidest.</p>
+    <p style="text-align:center">Überraschung: Wir saßen in zwei Museen. Formel 1, Concorde und Amischlitten stehen in Sinsheim, U-Boot, Raumfähre und Jumbo in Speyer. Am Sonntag fahren wir in eins davon, und du entscheidest.</p>
     <div class="opts">
       <button class="opt" type="button" data-d="Sinsheim"><b>Technik Museum Sinsheim</b>Concorde und Tu-144 auf dem Dach, Formel-1-Boliden, Amischlitten und die Riesenorgel</button>
       <button class="opt" type="button" data-d="Speyer"><b>Technik Museum Speyer</b>Jumbo auf Stelzen mit Rutsche, Raumfähre Buran, U-Boot U9 und das Kelly-Family-Hausboot</button>
@@ -98,9 +98,10 @@ footer{text-align:center;font-size:13px;opacity:.7;padding:0 16px 18px}
   const scenes=[
     {who:"Britta",img:"img/britta.png",cut:"img/cut_britta.png",veh:"f1",at:{x:-14,y:4,h:66},opts:["Formel-1-Wagen","Seifenkiste","Rasenmähertraktor"],tip:"Tipp: Kennst du von jedem Rennwochenende."},
     {who:"Tim",img:"img/tim.png",cut:"img/cut_tim.png",veh:"sub",at:{x:28,y:-20,h:52},opts:["U-Boot","Zeppelin","Riesen-Thermoskanne"],tip:"Tipp: Hat ein Periskop und taucht ab."},
-    {who:"Daniel",img:"img/daniel.png",cut:"img/cut_daniel.png",veh:"concorde",at:{x:46,y:-4,h:34},opts:["Concorde","Boeing 747","Segelflieger"],tip:"Tipp: Überschall, früher bei Air France."},
+    {who:"Daniel",img:"img/daniel.png",cut:"img/cut_daniel.png",veh:"concorde",at:{x:46,y:-4,h:34},opts:["Concorde","Hubschrauber","Segelflieger"],tip:"Tipp: Überschall, früher bei Air France."},
     {who:"Lotta",img:"img/lotta.png",cut:"img/cut_lotta.png",veh:"shuttle",helmet:true,opts:["Raumfähre","Heißluftballon","Rakete"],tip:"Tipp: Fliegt ins All und landet wie ein Flugzeug."},
-    {who:"Simon",img:"img/simon.png",cut:"img/cut_simon.png",veh:"car",at:{x:-4,y:-8,h:34},opts:["Amischlitten","Trabi","VW-Bus"],tip:"Tipp: Heckflossen, Weißwandreifen, Amerika."}
+    {who:"Simon",img:"img/simon.png",cut:"img/cut_simon.png",veh:"car",at:{x:-4,y:-8,h:34},opts:["Amischlitten","Trabi","VW-Bus"],tip:"Tipp: Heckflossen, Weißwandreifen, Amerika."},
+    {who:"Rudi",img:"img/rudi.png",cut:"img/cut_rudi.png",veh:"jumbo",at:{x:30,y:30,h:30},opts:["Jumbo-Jet","Zeppelin","Kreuzfahrtschiff"],tip:"Tipp: Der Jumbo hat vorne einen Buckel, und raus geht's hier per Rutsche."}
   ];
   const jokes=["Falsch abgebogen!","Turbulenzen!","Uff, Navi spinnt."];
   const $=id=>document.getElementById(id);
@@ -124,7 +125,7 @@ footer{text-align:center;font-size:13px;opacity:.7;padding:0 16px 18px}
     ctx.restore();
     ctx.lineWidth=Math.max(2,r*.16);ctx.strokeStyle=ring||'#fbf8ef';ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.stroke();
   }
-  const seat=k=>({x:-34+k*15,y:-3});
+  const seat=k=>({x:-42+k*13.5,y:-3});
   function plane(x,y,s){
     {const im=faces['img/cut_julian.png'];if(im&&im.complete&&im.naturalWidth){const h=46*s,w=h*im.naturalWidth/im.naturalHeight;ctx.drawImage(im,x+50*s-w*.3,y+2*s-h,w,h);}}
     ctx.save();ctx.translate(x,y);ctx.scale(s,s);
@@ -135,10 +136,10 @@ footer{text-align:center;font-size:13px;opacity:.7;padding:0 16px 18px}
     ctx.fillStyle='#f2b21b';ctx.fillRect(-60,7,110,3);
     ctx.restore();
     
-    for(let k=0;k<5;k++){
+    for(let k=0;k<scenes.length;k++){
       const p=seat(k),sx=x+p.x*s,sy=y+p.y*s;
-      if(k<crew.length)face(crew[k].who,crew[k].img,sx,sy,6.5*s);
-      else{ctx.fillStyle='#9fb8b0';ctx.beginPath();ctx.arc(sx,sy,6.5*s,0,7);ctx.fill();}
+      if(k<crew.length)face(crew[k].who,crew[k].img,sx,sy,6*s);
+      else{ctx.fillStyle='#9fb8b0';ctx.beginPath();ctx.arc(sx,sy,6*s,0,7);ctx.fill();}
     }
   }
   function vehicle(kind,x,y,s){
@@ -168,6 +169,14 @@ footer{text-align:center;font-size:13px;opacity:.7;padding:0 16px 18px}
       ctx.fillStyle='#e9e6dc';ctx.fillRect(84,-6,26,34);ctx.strokeRect(84,-6,26,34);
       ctx.beginPath();ctx.arc(97,-20,17,0,7);ctx.fill();ctx.stroke();
       f={x:97,y:-20,r:12};
+    }else if(kind==='jumbo'){
+      ctx.fillStyle='#fbf8ef';
+      ctx.beginPath();ctx.moveTo(-95,-6);ctx.lineTo(-104,-36);ctx.lineTo(-86,-36);ctx.lineTo(-70,-8);ctx.closePath();ctx.fill();ctx.stroke();
+      ctx.beginPath();ctx.moveTo(-100,-8);ctx.lineTo(30,-12);ctx.quadraticCurveTo(40,-30,70,-28);ctx.quadraticCurveTo(96,-24,100,0);ctx.quadraticCurveTo(96,10,70,12);ctx.lineTo(-96,10);ctx.closePath();ctx.fill();ctx.stroke();
+      ctx.fillStyle='#1f3a6b';ctx.fillRect(-96,0,190,3);
+      ctx.fillStyle='#d9d4c4';ctx.beginPath();ctx.moveTo(-30,4);ctx.lineTo(-70,28);ctx.lineTo(-50,28);ctx.lineTo(10,6);ctx.closePath();ctx.fill();ctx.stroke();
+      ctx.fillStyle='#f2b21b';ctx.beginPath();ctx.moveTo(0,10);ctx.lineTo(14,10);ctx.lineTo(64,46);ctx.lineTo(44,46);ctx.closePath();ctx.fill();ctx.stroke();
+      f={x:30,y:16,r:11};
     }else if(kind==='car'){
       ctx.fillStyle='#f29bb8';ctx.beginPath();ctx.moveTo(-84,10);ctx.lineTo(-84,-4);ctx.lineTo(-40,-8);ctx.lineTo(-24,-26);ctx.lineTo(18,-26);ctx.lineTo(34,-8);ctx.lineTo(80,-6);ctx.lineTo(90,-20);ctx.lineTo(92,10);ctx.closePath();ctx.fill();ctx.stroke();
       ctx.fillStyle='#bfe3f2';ctx.beginPath();ctx.moveTo(-20,-22);ctx.lineTo(14,-22);ctx.lineTo(26,-9);ctx.lineTo(-32,-9);ctx.closePath();ctx.fill();
@@ -207,7 +216,7 @@ footer{text-align:center;font-size:13px;opacity:.7;padding:0 16px 18px}
     q.textContent='';fb.textContent='';phase='in';t=0;
   }
   function finish(){
-    card.innerHTML='<p>Alle fünf eingesammelt.</p><p class="big">Crew komplett</p><p>Fast geschafft, Kapitän.</p>';
+    card.innerHTML='<p>Alle sechs eingesammelt.</p><p class="big">Crew komplett</p><p>Fast geschafft, Kapitän.</p>';
     ctl.innerHTML='';
     const tw=$('twist');tw.classList.add('on');setTimeout(()=>tw.scrollIntoView({behavior:'smooth',block:'start'}),600);
     const tb=makeBtns($('tctl'),["Im Technik Museum","Auf dem Nürburgring","Bei Simon in der Garage"],false);
