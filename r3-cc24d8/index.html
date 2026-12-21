@@ -202,7 +202,7 @@ footer{text-align:center;font-size:13px;opacity:.7;padding:0 16px 18px}
     // Flugzeug
     const ty=laneY(lane);if(py===null)py=ty;py+=(ty-py)*Math.min(1,dt*8);
     const bob=Math.sin(performance.now()/300)*2;
-    plane(W*0.22,py+bob,(ty-py)*0.006);
+    plane(W*0.27,py+bob,(ty-py)*0.006);
     if(flash>0){ctx.fillStyle=flashOk?`rgba(123,224,160,${flash*.35})`:`rgba(255,107,74,${flash*.4})`;ctx.fillRect(0,0,W,H);flash=Math.max(0,flash-dt*1.5);}
   }
   function loop(ts){
@@ -210,7 +210,7 @@ footer{text-align:center;font-size:13px;opacity:.7;padding:0 16px 18px}
     if(phase==='fly'||phase==='pass'){
       const speed=W*0.85/6.5; // ca. 6,5 Sekunden zum Nachdenken
       gx-=speed*dt;
-      if(phase==='fly'&&gx<=W*0.22)judge();
+      if(phase==='fly'&&gx<=W*0.27)judge();
       if(phase==='pass'&&gx<-60)next();
     }
     draw(dt);requestAnimationFrame(loop);
