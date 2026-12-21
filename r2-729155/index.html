@@ -4,66 +4,90 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Runde 2 – Julians Rätsel</title>
-
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#0d3b26;--deep:#082a1a;--foam:#fbf8ef;--beer:#f2b21b;--ink:#fbf8ef;--wrong:#ff6b4a}
+:root{color-scheme:dark;--bg:#0d3b26;--deep:#082a1a;--foam:#fbf8ef;--beer:#f2b21b;--ink:#fbf8ef;--wrong:#ff6b4a;--ok:#7be0a0}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip;min-height:100svh;display:flex;flex-direction:column}
-h1,h2,.big{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;letter-spacing:.01em;line-height:1.05;margin:0}
+h1,.big{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;letter-spacing:.01em;line-height:1.05;margin:0}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
 <style>
-header{padding:20px 20px 0;max-width:560px;margin:0 auto;width:100%}
+header{padding:20px 16px 0;max-width:560px;margin:0 auto;width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center}
 header p{margin:0;color:var(--beer);font-weight:600}
-header h1{font-size:44px;margin-top:4px}
-.glass{display:block;width:min(46vw,190px);margin:14px auto 4px}
-#fill{transition:y 1.4s ease,height 1.4s ease}
-#foam{transition:opacity .6s 1.2s}
+header h1{font-size:40px;margin-top:4px}
+.glass{width:84px;display:block}
+#fill{transition:y 1.2s ease,height 1.2s ease}
+#foam{transition:opacity .6s 1s}
 </style>
 <header>
-  <p>Runde 2 von 3</p>
-  <h1>Noch ein Schluck, noch ein Rätsel.</h1>
-</header>
-<svg class="glass" viewBox="0 0 120 170" aria-hidden="true">
-  <defs><clipPath id="cup"><path d="M18 20 L102 20 L94 158 Q93 164 87 164 L33 164 Q27 164 26 158 Z"/></clipPath></defs>
-  <g clip-path="url(#cup)">
-    <rect x="0" y="0" width="120" height="170" fill="#0a301f"/>
-    <rect id="fill" x="0" y="150" width="120" height="20" fill="#f2b21b"/>
-    <g id="foam" opacity="0">
-      <rect x="0" y="22" width="120" height="16" fill="#fbf8ef"/>
-      <circle cx="30" cy="38" r="8" fill="#fbf8ef"/><circle cx="55" cy="40" r="9" fill="#fbf8ef"/><circle cx="82" cy="38" r="8" fill="#fbf8ef"/>
+  <div>
+    <p>Runde 2 von 3</p>
+    <h1>Noch ein Schluck, noch ein Rätsel.</h1>
+  </div>
+  <svg class="glass" viewBox="0 0 120 170" aria-hidden="true">
+    <defs><clipPath id="cup"><path d="M18 20 L102 20 L94 158 Q93 164 87 164 L33 164 Q27 164 26 158 Z"/></clipPath></defs>
+    <g clip-path="url(#cup)">
+      <rect x="0" y="0" width="120" height="170" fill="#0a301f"/>
+      <rect id="fill" x="0" y="170" width="120" height="0" fill="#f2b21b"/>
+      <g id="foam" opacity="0">
+        <rect x="0" y="22" width="120" height="16" fill="#fbf8ef"/>
+        <circle cx="30" cy="38" r="8" fill="#fbf8ef"/><circle cx="55" cy="40" r="9" fill="#fbf8ef"/><circle cx="82" cy="38" r="8" fill="#fbf8ef"/>
+      </g>
     </g>
-  </g>
-  <path d="M18 20 L102 20 L94 158 Q93 164 87 164 L33 164 Q27 164 26 158 Z" fill="none" stroke="#fbf8ef" stroke-width="3"/>
-  <path d="M100 50 Q118 52 116 80 Q114 106 96 108" fill="none" stroke="#fbf8ef" stroke-width="3"/>
-</svg>
+    <path d="M18 20 L102 20 L94 158 Q93 164 87 164 L33 164 Q27 164 26 158 Z" fill="none" stroke="#fbf8ef" stroke-width="3"/>
+    <path d="M100 50 Q118 52 116 80 Q114 106 96 108" fill="none" stroke="#fbf8ef" stroke-width="3"/>
+  </svg>
+</header>
 
 <style>
-main{max-width:560px;margin:0 auto;width:100%;padding:8px 20px 28px;flex:1}
-.q{font-size:21px;font-weight:600;margin:6px 0 14px}
-.opts{display:grid;gap:10px}
-.opts button{font:600 18px Barlow,sans-serif;min-height:56px;border-radius:14px;border:2px solid var(--foam);background:transparent;color:var(--ink);text-align:left;padding:10px 16px;cursor:pointer}
-.opts button:focus-visible{outline:3px solid var(--beer);outline-offset:2px}
-.opts button.no{border-color:var(--wrong);color:var(--wrong);text-decoration:line-through}
-.opts button.yes{background:var(--beer);border-color:var(--beer);color:var(--deep)}
-#msg{min-height:28px;margin:14px 0 0;font-weight:600;color:var(--wrong)}
+main{max-width:560px;margin:0 auto;width:100%;padding:10px 16px 28px;flex:1}
+.intro{margin:4px 0 16px}
+.eq{display:grid;gap:10px;justify-items:center}
+.pic{margin:0;width:100%;background:var(--foam);color:var(--deep);border-radius:16px;padding:10px;text-align:center}
+.pic img{display:block;width:100%;max-height:52vh;object-fit:cover;border-radius:10px;background:#e9e4d6}
+.pic figcaption{font:400 26px/1.1 "Bebas Neue",Impact,sans-serif;margin-top:8px}
+.op{font:400 64px/1 "Bebas Neue",Impact,sans-serif;color:var(--beer)}
+.q{font-size:21px;font-weight:700;margin:6px 0 10px;text-align:center}
+form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+input{font:600 18px Barlow,sans-serif;min-height:52px;border-radius:14px;border:2px solid var(--foam);background:transparent;color:var(--ink);padding:0 14px}
+input:focus{outline:3px solid var(--beer);outline-offset:1px}
+.btn{font:700 18px Barlow,sans-serif;min-height:52px;border-radius:14px;border:0;background:var(--beer);color:var(--deep);padding:0 18px;cursor:pointer}
+.btn:focus-visible{outline:3px solid var(--foam);outline-offset:2px}
+.ghost{display:block;margin:18px auto 0;background:none;border:2px solid var(--foam);color:var(--ink);font:600 16px Barlow,sans-serif;min-height:48px;border-radius:14px;padding:0 18px;cursor:pointer}
+#msg{min-height:28px;margin:12px 0 0;font-weight:600;text-align:center}
+#msg.no{color:var(--wrong)}#msg.yes{color:var(--ok)}
+#hint{margin:6px 0 0;text-align:center;opacity:.85}
 .reveal{display:none;margin-top:18px;background:var(--foam);color:var(--deep);border-radius:18px;padding:20px}
 .reveal.on{display:block;animation:pop .5s ease}
 .reveal p{margin:0}
 .reveal .big{font-size:40px;color:#0d3b26;margin:6px 0}
+.reveal .sum{font-weight:700;color:#1d5a3c;margin-bottom:8px}
 @keyframes pop{from{transform:scale(.9);opacity:0}to{transform:none;opacity:1}}
-footer{text-align:center;font-size:13px;opacity:.7;padding:0 20px 18px}
+footer{text-align:center;font-size:13px;opacity:.7;padding:0 16px 18px}
 </style>
 <main>
-  <p class="q">Der berühmteste Strandabschnitt auf Mallorca heißt eigentlich „Balneario Nummer …“?</p>
-  <div class="opts" id="opts"></div>
+  <p class="intro">Zwei Erinnerungen, ein Plan für Samstag. Was kommt raus, wenn man beides zusammenwirft?</p>
+  <div class="eq">
+    <figure class="pic"><img src="img/mallorca.jpg" alt="Drei Jungs mit Sonnenbrillen am Strand auf Mallorca"><figcaption>Erinnerung 1</figcaption></figure>
+    <span class="op" aria-hidden="true">+</span>
+    <figure class="pic"><img src="img/prosecco.jpg" alt="Julian und Britta mit Prosecco auf einem Schiff"><figcaption>Erinnerung 2</figcaption></figure>
+    <span class="op" aria-hidden="true">=</span>
+  </div>
+  <p class="q">Was machen wir am Samstag?</p>
+  <form id="form" autocomplete="off">
+    <input id="guess" placeholder="Deine Antwort" aria-label="Deine Antwort" autocapitalize="off" spellcheck="false">
+    <button class="btn" type="submit">Raten</button>
+  </form>
   <p id="msg" role="status" aria-live="polite"></p>
+  <p id="hint"></p>
+  <button type="button" class="ghost" id="give">Ich geb auf, zeig mir den Plan</button>
   <section class="reveal" id="reveal">
+    <p class="sum">Mallorca + Prosecco-Boot = Mallorca-Partyschiff</p>
     <p>Samstag, Boarding 12:30 Uhr</p>
     <p class="big">Ballermann auf dem Neckar</p>
     <p>Mallorca-Partyschiff ab der Weißen Flotte in Heidelberg, Party von 14 bis 18 Uhr. Danach Hotel in Heidelberg. Sonnenbrille nicht vergessen. Das letzte Rätsel kommt mit dem nächsten Bier.</p>
@@ -73,27 +97,26 @@ footer{text-align:center;font-size:13px;opacity:.7;padding:0 20px 18px}
 
 <script>
 {
-  const opts=[
-    {t:"Balneario 3",ok:false},
-    {t:"Balneario 6",ok:true},
-    {t:"Balneario 9",ok:false}
-  ];
-  const box=document.getElementById('opts'),msg=document.getElementById('msg');
-  const fill=document.getElementById('fill'),foam=document.getElementById('foam'),rev=document.getElementById('reveal');
   const jokes=["Trink erst mal aus und versuch's nochmal.","Nee. Noch'n Schluck, dann klappt's.","Falsch. Die Runde geht auf dich."];
-  let miss=0,done=false;
-  box.innerHTML=opts.map((o,i)=>`<button type="button" data-i="${i}">${o.t}</button>`).join('');
-  box.addEventListener('click',e=>{
-    const b=e.target.closest('button');if(!b||done)return;
-    const o=opts[b.dataset.i];
-    if(o.ok){
-      done=true;b.classList.add('yes');msg.textContent='';
-      fill.setAttribute('y','22');fill.setAttribute('height','148');foam.setAttribute('opacity','1');
-      setTimeout(()=>{rev.classList.add('on');rev.scrollIntoView({behavior:'smooth',block:'center'})},900);
-    }else{
-      b.classList.add('no');b.disabled=true;msg.textContent=jokes[miss%jokes.length];miss++;
-    }
+  const hints=["Tipp: Auf dem einen Bild ist Sonne, auf dem anderen schwimmt ihr.","Tipp: Ballermann, nur ohne Strand.","Tipp: Mallorca-Party … auf dem …?"];
+  const ok=/schiff|boot|dampfer|kahn|kreuzfahrt|fähre|faehre|kutter|yacht|jacht/;
+  let miss=0;
+  const $=id=>document.getElementById(id),msg=$('msg'),hint=$('hint');
+  function reveal(won){
+    const f=$('fill');f.setAttribute('y',22);f.setAttribute('height',148);$('foam').setAttribute('opacity','1');
+    $('form').style.display='none';$('give').style.display='none';hint.textContent='';
+    msg.className=won?'yes':'no';msg.textContent=won?'Richtig! Leinen los.':'Schade. Hier ist der Plan:';
+    const r=$('reveal');r.classList.add('on');setTimeout(()=>r.scrollIntoView({behavior:'smooth',block:'start'}),300);
+  }
+  $('form').addEventListener('submit',e=>{
+    e.preventDefault();
+    const g=$('guess').value.trim().toLowerCase();if(!g)return;
+    if(ok.test(g)){reveal(true);return;}
+    msg.className='no';msg.textContent=jokes[miss%jokes.length];
+    hint.textContent=hints[Math.min(miss,hints.length-1)];miss++;
+    const f=$('fill'),h=Math.min(miss,3)*30;f.setAttribute('y',170-h);f.setAttribute('height',h);
   });
+  $('give').addEventListener('click',()=>reveal(false));
 }
 </script>
 </body>
